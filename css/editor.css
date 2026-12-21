@@ -1,0 +1,156 @@
+.ed .nm {
+  font-size: 26px;
+  font-weight: 700;
+  min-height: 60px;
+}
+.ic {
+  background: var(--s1);
+  border-radius: 22px;
+  padding: 14px;
+  margin-top: 12px;
+  animation: up 0.35s ease both;
+}
+.ic .top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.ic .top .tile {
+  width: 62px;
+  height: 62px;
+}
+.ic .top b {
+  font-size: 17px;
+  font-weight: 600;
+  display: block;
+}
+.ic .top small {
+  color: var(--mute);
+}
+.ic .acts {
+  display: flex;
+  gap: 6px;
+  margin-left: auto;
+}
+.ic .acts .ibtn {
+  width: 40px;
+  min-height: 40px;
+  background: var(--s2);
+}
+.ic .acts .del {
+  color: var(--bad);
+}
+.g3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.g3 input {
+  text-align: center;
+  font-weight: 600;
+}
+.subs {
+  margin-top: 12px;
+}
+.sc {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--s2);
+  border-radius: 14px;
+  padding: 4px 4px 4px 4px;
+  margin: 0 6px 6px 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.sc .tile {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+.sc button {
+  min-height: 34px;
+  width: 34px;
+  padding: 0;
+  color: var(--mute);
+}
+.subc {
+  background: var(--s2);
+  border-radius: 18px;
+  padding: 10px;
+  margin-bottom: 8px;
+  animation: up 0.3s ease both;
+}
+.subc .top {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.subc .top .tile {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+}
+.subc .top b {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+}
+.subc input {
+  background: var(--s3);
+}
+.subc .ibtn {
+  background: var(--s3);
+  width: 40px;
+  min-height: 40px;
+}
+.subc .g3 {
+  margin-top: 8px;
+}
+.hint {
+  font-size: 12px;
+  color: var(--mute);
+  margin: -2px 0 8px;
+}
+.altr {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 8px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(245, 197, 66, 0.35);
+}
+.altr .tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.altr b {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+}
+.altr small {
+  color: var(--mute);
+  font-size: 13px;
+}
+.addsub {
+  min-height: 42px;
+  font-size: 14px;
+  border: 1.5px dashed var(--line);
+  color: var(--mute);
+}
+.bigadd {
+  width: 100%;
+  min-height: 58px;
+  margin-top: 16px;
+  border-radius: 18px;
+  font-size: 17px;
+}
+.danger {
+  width: 100%;
+  margin-top: 30px;
+  color: var(--bad);
+  border: 1.5px solid var(--line);
+}

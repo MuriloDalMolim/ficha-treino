@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ficha de treino</title>
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+    <meta name="apple-mobile-web-app-title" content="Ficha" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="icons/icon-180.png" />
+    <link rel="icon" href="icons/icon-192.png" />
+
+    <meta
+      name="claude:search"
+      content="App de treino de academia em preto e dourado, com cara de aplicativo de celular. A pessoa monta fichas com séries, repetições e aparelhos substitutos, e registra o treino uma série por vez, deslizando entre os exercícios e vendo o último treino ao lado. Mostra recordes, semana de treinos, histórico e uma biblioteca com cerca de 270 exercícios e máquinas ilustrados."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/layout.css" />
+    <link rel="stylesheet" href="css/home.css" />
+    <link rel="stylesheet" href="css/workout.css" />
+    <link rel="stylesheet" href="css/editor.css" />
+    <link rel="stylesheet" href="css/session.css" />
+    <link rel="stylesheet" href="css/sheets.css" />
+  </head>
+  <body>
+    <main id="app"></main>
+
+    <nav class="nav" id="nav" aria-label="Seções">
+      <button data-a="nav" data-v="home">
+        <svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10" /></svg>Treinos
+      </button>
+      <button data-a="nav" data-v="hist">
+        <svg class="i" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 7v5l3 2" /></svg
+        >Histórico
+      </button>
+      <button data-a="nav" data-v="lib">
+        <svg class="i" viewBox="0 0 24 24">
+          <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" /></svg
+        >Exercícios
+      </button>
+    </nav>
+
+    <div id="rest" class="rest" hidden></div>
+    <div id="layer"></div>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

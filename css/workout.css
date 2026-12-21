@@ -1,0 +1,90 @@
+.wd .cover {
+  display: flex;
+  gap: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.wd .cover .tile {
+  width: 25%;
+  aspect-ratio: 1;
+  border-radius: 18px;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 8px;
+}
+.stats div {
+  background: var(--s1);
+  border-radius: 18px;
+  padding: 12px;
+}
+.stats b {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+}
+.stats span {
+  font-size: 12px;
+  color: var(--mute);
+}
+.xr {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.xr .tile {
+  width: 62px;
+  height: 62px;
+}
+.xr b {
+  display: block;
+  font-weight: 600;
+}
+.xr small {
+  color: var(--mute);
+  font-size: 14px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 10px;
+  padding: 3px 9px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--s2);
+  margin: 5px 5px 0 0;
+}
+.chip.g {
+  background: var(--gsoft);
+  color: var(--gold);
+}
+.chip svg.i {
+  width: 14px;
+  height: 14px;
+}
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  padding: 14px 18px 20px;
+  background: linear-gradient(transparent, var(--bg) 35%);
+}
+.dock .in {
+  max-width: 604px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
+}
+.dock .gbtn {
+  flex: 1;
+  min-height: 58px;
+  font-size: 18px;
+  border-radius: 18px;
+}
