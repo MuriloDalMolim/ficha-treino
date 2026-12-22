@@ -39,6 +39,7 @@ export const FAST = new Set([
   'done',
   'st',
   'feel',
+  'ds',
   'extra',
   'swap',
   'exopts',
@@ -259,6 +260,13 @@ export function act(b, ev) {
           .forEach(x => x.setAttribute('aria-pressed', String(x.dataset.v === dr.f)));
         break;
       }
+      case 'ds': {
+        // drop set: só uma marcação; explica por que a série teve poucas repetições
+        const dr = V.draft;
+        dr.ds = !dr.ds;
+        b.setAttribute('aria-pressed', String(dr.ds));
+        break;
+      }
       case 'done': {
         const e = s.entries[V.cur],
           p = e.parts.at(-1),
@@ -269,7 +277,7 @@ export function act(b, ev) {
         }
         const prev = maxFor(p.ex, true),
           today = Math.max(-1, ...setsOf(s, p.ex).map(x => x.w));
-        p.sets.push({ w: dr.w, r: dr.r, f: dr.f || '' });
+        p.sets.push({ w: dr.w, r: dr.r, f: dr.f || '', ...(dr.ds ? { ds: true } : {}) });
         if (!isC(p.ex) && prev != null && dr.w > prev && dr.w > today)
           toast(`Novo recorde: ${kg(dr.w)} kg`, 'trophy');
         V.draft = null;
@@ -310,6 +318,11 @@ export function act(b, ev) {
         }
         x.w = w;
         x.r = r;
+        const dsBox = $('#eds');
+        if (dsBox) {
+          if (dsBox.checked) x.ds = true;
+          else delete x.ds;
+        }
         put('sessions', s);
         closeSheet();
         V.draft = null;

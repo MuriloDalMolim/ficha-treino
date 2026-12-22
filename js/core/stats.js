@@ -77,8 +77,10 @@ export function suggest(ex, reps) {
   const s = st(ex);
   if (s.auto === false) return null;
   const L = lastFor(ex);
-  if (!L || L.sets.length < 2 || s.dis === L.sid) return null;
-  let ws = L.sets.slice();
+  if (!L || s.dis === L.sid) return null;
+  // séries com drop set não entram na conta: as repetições baixas ali são esperadas
+  let ws = L.sets.filter(x => !x.ds);
+  if (ws.length < 2) return null;
   const top = Math.max(...ws.map(x => x.w));
   if (ws.length >= 3 && ws[0].w < top) ws = ws.slice(1);
   const cnt = {};

@@ -34,7 +34,7 @@ export function normalize() {
         p =>
           (p.sets = (p.sets || [])
             .filter(x => x.d !== false && x.w != null && x.r != null)
-            .map(x => ({ w: x.w, r: x.r, f: x.f || '' }))),
+            .map(x => ({ w: x.w, r: x.r, f: x.f || '', ...(x.ds ? { ds: true } : {}) }))),
       );
     });
   });

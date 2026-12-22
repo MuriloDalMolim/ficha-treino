@@ -1,6 +1,6 @@
 // Guarda o app no aparelho para abrir mesmo sem internet.
 // Mude a versão sempre que publicar uma atualização, para o iPhone baixar os arquivos novos.
-const CACHE = 'ficha-v2';
+const CACHE = 'ficha-v3';
 const FILES = [
   './',
   'index.html',

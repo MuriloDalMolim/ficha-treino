@@ -152,7 +152,7 @@ export function editSet(pi, j) {
     e = s.entries[V.cur],
     x = e.parts[pi].sets[j],
     c = isC(e.parts[pi].ex);
-  sheet(`<button class="ibtn x" data-a="close" aria-label="Fechar">${ic('x')}</button><h3>Editar série</h3><div class="g3" style="grid-template-columns:1fr 1fr"><label><span class="lbl">${c ? 'Nível' : 'Peso (kg)'}</span><input id="ew" inputmode="decimal" value="${kg(x.w)}"></label><label><span class="lbl">${c ? 'Minutos' : 'Repetições'}</span><input id="er" inputmode="numeric" value="${x.r}"></label></div>
+  sheet(`<button class="ibtn x" data-a="close" aria-label="Fechar">${ic('x')}</button><h3>Editar série</h3><div class="g3" style="grid-template-columns:1fr 1fr"><label><span class="lbl">${c ? 'Nível' : 'Peso (kg)'}</span><input id="ew" inputmode="decimal" value="${kg(x.w)}"></label><label><span class="lbl">${c ? 'Minutos' : 'Repetições'}</span><input id="er" inputmode="numeric" value="${x.r}"></label></div>${c ? '' : `<label class="sw2"><input type="checkbox" id="eds" ${x.ds ? 'checked' : ''}> Drop set nesta série</label>`}
  <div style="display:flex;gap:10px;margin-top:18px"><button class="btn gbtn" style="flex:1" data-a="edsave" data-p="${pi}" data-j="${j}">Salvar</button><button class="btn sbtn" style="color:var(--bad)" data-a="eddel" data-p="${pi}" data-j="${j}">${ic('trash')}Apagar</button></div>`);
 }
 export function finish() {

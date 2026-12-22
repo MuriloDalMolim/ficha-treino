@@ -38,7 +38,7 @@ export function focus(s, e, i) {
   if (!V.draft || V.draft.key !== key) {
     const td = part.sets.at(-1) || e.parts.flatMap(p => p.sets).at(-1);
     const b = (L && (L.sets[pi] || L.sets.at(-1))) || td;
-    V.draft = { key, w: b ? b.w : (S.work ?? null), r: b ? b.r : repTop(e.reps), f: '' };
+    V.draft = { key, w: b ? b.w : (S.work ?? null), r: b ? b.r : repTop(e.reps), f: '', ds: false };
   }
   const dr = V.draft,
     U1 = c ? 'NÍVEL' : 'KG',
@@ -49,7 +49,7 @@ export function focus(s, e, i) {
   <div class="xacts"><button class="btn gbtn" data-a="swap" data-i="${i}">${ic('swap')}Trocar aparelho</button><button class="btn sbtn" data-a="exopts" data-i="${i}" aria-label="Opções do exercício">${ic('sl')}Opções</button></div></div>`;
   if (e.note)
     h += `<p class="mute" style="text-align:center;margin:12px 0 0;font-size:14px">${esc(e.note)}</p>`;
-  h += `<div class="card"><div class="t"><span>ÚLTIMO TREINO</span><span>${L ? `${wd(L.t)} ${dm(L.t)}` : ''}</span></div>${L ? `<div class="lch">${L.sets.map((x, k) => `<span class="lc ${k === pi && !finished ? 'on' : ''}"><small>${k + 1}ª série</small>${kg(x.w)}${u1} × ${x.r}</span>`).join('')}</div>` : '<span class="mute">Primeira vez neste exercício.</span>'}</div>`;
+  h += `<div class="card"><div class="t"><span>ÚLTIMO TREINO</span><span>${L ? `${wd(L.t)} ${dm(L.t)}` : ''}</span></div>${L ? `<div class="lch">${L.sets.map((x, k) => `<span class="lc ${k === pi && !finished ? 'on' : ''}"><small>${k + 1}ª série${x.ds ? ' · drop' : ''}</small>${kg(x.w)}${u1} × ${x.r}</span>`).join('')}</div>` : '<span class="mute">Primeira vez neste exercício.</span>'}</div>`;
   const sg = dn === 0 ? suggest(ex, e.reps) : null;
   if (sg)
     h += `<div class="card sug"><b>${esc(sg.t)}</b><p>${esc(sg.why)}</p><div class="row"><button class="btn gbtn" data-a="sug-ok" data-ex="${ex}" data-to="${sg.to}" data-sid="${sg.sid}">Aceitar</button><button class="btn sbtn" data-a="sug-no" data-ex="${ex}" data-sid="${sg.sid}">Ignorar</button></div></div>`;
@@ -57,7 +57,7 @@ export function focus(s, e, i) {
     h += `<div class="setc"><div class="seth"><b><span>Série ${dn + 1}</span>de ${e.n}</b><div class="segs">${[...Array(e.n)].map((_, k) => `<i class="${k < dn ? 'd' : k === dn ? 'c' : ''}"></i>`).join('')}</div></div>
   <div class="steps"><div class="stp"><label for="dw">${U1}</label><input id="dw" inputmode="decimal" data-f="dw" value="${dr.w == null ? '' : kg(dr.w)}" placeholder="–"><div class="pm"><button data-a="st" data-k="w" data-d="-1" aria-label="Diminuir ${U1}">${ic('minus')}</button><button data-a="st" data-k="w" data-d="1" aria-label="Aumentar ${U1}">${ic('plus')}</button></div></div>
   <div class="stp"><label for="dr">${U2}</label><input id="dr" inputmode="numeric" data-f="dr" value="${dr.r == null ? '' : dr.r}" placeholder="–"><div class="pm"><button data-a="st" data-k="r" data-d="-1" aria-label="Diminuir ${U2}">${ic('minus')}</button><button data-a="st" data-k="r" data-d="1" aria-label="Aumentar ${U2}">${ic('plus')}</button></div></div></div>
-  ${c ? '' : `<div class="feel"><button data-a="feel" data-v="facil" aria-pressed="${dr.f === 'facil'}">Foi fácil</button><button data-a="feel" data-v="dificil" aria-pressed="${dr.f === 'dificil'}">Foi difícil</button></div>`}
+  ${c ? '' : `<div class="feel"><button data-a="feel" data-v="facil" aria-pressed="${dr.f === 'facil'}">Foi fácil</button><button data-a="feel" data-v="dificil" aria-pressed="${dr.f === 'dificil'}">Foi difícil</button><button data-a="ds" aria-pressed="${!!dr.ds}">Drop set</button></div>`}
   <button class="btn gbtn done" data-a="done">${ic('check')}Concluir série ${dn + 1}</button></div>`;
   } else {
     const nx = s.entries.findIndex((f, m) => m !== i && doneN(f) < f.n);
@@ -71,7 +71,7 @@ export function focus(s, e, i) {
       h += p.sets
         .map((x, j) => {
           const pr = !c && prev != null && x.w > prev;
-          return `<button class="tc ${pr ? 'pr' : ''}" data-a="edset" data-p="${ppi}" data-j="${j}">${pr ? ic('trophy') : ''}${kg(x.w)}${u1} × ${x.r}${x.f === 'facil' ? ' <small>fácil</small>' : x.f === 'dificil' ? ' <small>difícil</small>' : ''}</button>`;
+          return `<button class="tc ${pr ? 'pr' : ''}" data-a="edset" data-p="${ppi}" data-j="${j}">${pr ? ic('trophy') : ''}${kg(x.w)}${u1} × ${x.r}${x.f === 'facil' ? ' <small>fácil</small>' : x.f === 'dificil' ? ' <small>difícil</small>' : ''}${x.ds ? ' <small>drop set</small>' : ''}</button>`;
         })
         .join('');
     });

@@ -34,7 +34,7 @@ export function histDetail(s) {
         e.parts
           .map(
             p =>
-              `<div class="hx"><div style="display:flex;gap:10px;align-items:center">${tile(p.ex).replace('class="tile ', 'class="tile" style="width:40px;height:40px;border-radius:10px" data-x="')}<b>${nm(p.ex)}</b></div>${p.ex !== e.base ? `<span class="chip g">${ic('swap')}no lugar de ${nm(e.base)}</span>` : ''}<p>${p.sets.map(x => `${kg(x.w)} ${isC(p.ex) ? 'nv' : 'kg'} × ${x.r}${x.f === 'facil' ? ' (fácil)' : x.f === 'dificil' ? ' (difícil)' : ''}`).join(' · ')}</p></div>`,
+              `<div class="hx"><div style="display:flex;gap:10px;align-items:center">${tile(p.ex).replace('class="tile ', 'class="tile" style="width:40px;height:40px;border-radius:10px" data-x="')}<b>${nm(p.ex)}</b></div>${p.ex !== e.base ? `<span class="chip g">${ic('swap')}no lugar de ${nm(e.base)}</span>` : ''}<p>${p.sets.map(x => `${kg(x.w)} ${isC(p.ex) ? 'nv' : 'kg'} × ${x.r}${x.f === 'facil' ? ' (fácil)' : x.f === 'dificil' ? ' (difícil)' : ''}${x.ds ? ' (drop set)' : ''}`).join(' · ')}</p></div>`,
           )
           .join(''),
       )
